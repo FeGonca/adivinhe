@@ -31,3 +31,25 @@
 
   margin-top: 0.75rem;
 }
+
+@keyframes shake {
+  0% {
+    transform: translatex(0px);
+  }
+  25% {
+    transform: translatex(-10px);
+  }
+  50% {
+    transform: translatex(10px);
+  }
+  75% {
+    transform: translatex(-10px);
+  }
+  100% {
+    transform: translatex(0px);
+  }
+}
+
+.shake {
+  animation: shake 0.3s ease-in-out;
+}

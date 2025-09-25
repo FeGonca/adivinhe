@@ -17,6 +17,7 @@ function App() {
   const [letter, setLetter] = useState('');
   const [lettersUsed, setLettersUsed] = useState<LettersUsedProps[]>([]);
   const [challenge, setChallenge] = useState<Challenge | null>(null);
+  const [shake, setShake] = useState(false)
 
   function handleRestartGame() {
     const isConfirmed = window.confirm(
@@ -69,6 +70,11 @@ function App() {
     setLettersUsed((prevState) => [...prevState, { value, correct }]);
     setScore(currentScore);
     setLetter('');
+
+    if (!correct) {
+      setShake(true)
+      setTimeout(() => setShake(false), 300)
+    }
   }
 
   function endGame(message: string) {
@@ -94,7 +100,7 @@ function App() {
       if (lettersUsed.length === attemptLimit) {
         return endGame(
           'Que pena, você usou todas as tentativas! \nA palavra era: ' +
-            challenge.word
+          challenge.word
         );
       }
     }, 200);
@@ -115,7 +121,7 @@ function App() {
 
         <Tip tip={challenge.tip} />
 
-        <div className={styles.word}>
+        <div className={`${styles.word} ${shake && styles.shake}`}>
           {challenge.word.split('').map((letter, index) => {
             const letterUsed = lettersUsed.find(
               (used) => used.value.toUpperCase() === letter.toUpperCase()
